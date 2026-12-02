@@ -15,18 +15,15 @@ import Rooms from "./pages/Rooms";
 import AddRoom from "./pages/AddRoom";
 import GoogleSuccess from "./pages/GoogleSuccess";
 import LandingPage from "./pages/LandingPage";
-
 function App() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (!token) {
       setLoading(false);
       return;
     }
-
     API.get("/auth/me")
       .then((res) => setUser(res.data))
       .catch(() => {
@@ -43,7 +40,6 @@ function App() {
       </div>
     );
   }
-
   return (
     <BrowserRouter>
       <Navbar user={user} />
