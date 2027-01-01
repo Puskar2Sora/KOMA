@@ -10,7 +10,6 @@ function EditRoom() {
   const [updating, setUpdating] = useState(false);
   const [success, setSuccess] = useState(false);
   const [images, setImages] = useState([]);
-
   const [form, setForm] = useState({
     title: "",
     description: "",
